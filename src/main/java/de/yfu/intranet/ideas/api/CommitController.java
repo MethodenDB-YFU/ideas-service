@@ -14,7 +14,6 @@ import static org.springframework.web.bind.annotation.RequestMethod.DELETE;
 import static org.springframework.web.bind.annotation.RequestMethod.PUT;
 
 @RestController
-@CrossOrigin
 @RequestMapping(value = "/api")
 public class CommitController {
 

@@ -1,7 +1,7 @@
 spring:
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://0.0.0.0:5433/ideas
+    url: jdbc:postgresql://0.0.0.0:5432/ideas
     username: ideas
     password: ideas
 
@@ -40,11 +40,11 @@ security:
 cors:
   allowedOrigins:
   - "http://localhost"
-  - "http://localhost:8080"
-  - "localhost:8080"
-  - "localhost:8081"
+  - "http://localhost:3000"
+  - "localhost:3000"
+  - "localhost:3000"
   - "localhost"
-  - "http://localhost:8081"
+  - "http://localhost:3000/"
   allowedMethods:
   - GET
   - POST
@@ -55,11 +55,11 @@ cors:
   allowedHeaders:
   - Authorization
   - Content-Type
-  - X-Flow-ID
-  - X-User-ID
+#  - X-Flow-ID
+#  - X-User-ID
   - Accept
-  exposedHeaders:
-  - X-Flow-ID
-  - X-User-ID
+#  exposedHeaders:
+#  - X-Flow-ID
+#  - X-User-ID
   maxAge: 3600
   allowCredentials: true

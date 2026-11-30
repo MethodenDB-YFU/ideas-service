@@ -40,15 +40,15 @@ public class Idea {
     @Column(name = "i_created_at")
     private LocalDateTime createdAt;
 
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "l_idea_id", referencedColumnName = "i_id")
     private Set<Like> likes;
 
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "c_idea_id", referencedColumnName = "i_id")
     private Set<Commit> commits;
 
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
     @JoinColumn(name = "c_idea_id", referencedColumnName = "i_id")
     private List<Comment> comments;
 

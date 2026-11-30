@@ -32,11 +32,13 @@ public class ServerConfig extends ResourceServerConfigurerAdapter {
 
     public void configure(HttpSecurity http) throws Exception {
         http
-                .cors()
-                .and()
-                .csrf().disable()
+            .cors()
+                .configurationSource(corsConfigurationSource())
+            .and()
+                .csrf()
+                    .disable()
                 .authorizeRequests()
-                .antMatchers(HttpMethod.OPTIONS,"/**")
-                .permitAll();
+                    .antMatchers(HttpMethod.OPTIONS,"/*", "/**/*", "/")
+                    .permitAll();
     }
 }

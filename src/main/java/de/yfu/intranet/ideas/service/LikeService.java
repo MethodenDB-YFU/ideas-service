@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
-
 /**
  *
  * @Author Alex Senger <alexander.senger@yfu-deustchland.de>
@@ -28,7 +27,7 @@ public class LikeService {
         this.likeRepository = likeRepository;
     }
 
-    public void like(UUID ideaId, Like like) throws Exception {
+    public Like like(UUID ideaId, Like like) throws Exception {
         Idea idea = ideaService.getIdea(ideaId);
         if (idea == null) {
             throw new Exception("No idea was found for the given ID");
@@ -39,10 +38,10 @@ public class LikeService {
         if (existing == null) {
             idea.addLike(like);
             ideaService.updateIdea(idea);
+            return likeRepository.findOneByIdeaAndLikeBy(idea, like.getLikeBy());
         }
-        else {
-            throw new Exception("A like from this user already exists for this Idea.");
-        }
+        throw new Exception("A like from this user already exists for this Idea.");
+
     }
 
     public void unlike(UUID ideaId, UUID likeId, Like like) throws Exception {

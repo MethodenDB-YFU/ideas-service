@@ -13,7 +13,6 @@ import java.util.Set;
 import java.util.UUID;
 
 @RestController
-@CrossOrigin
 @RequestMapping(value = "/api")
 public class IdeaController {
 

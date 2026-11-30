@@ -5,6 +5,7 @@ import de.yfu.intranet.ideas.data.domain.Like;
 import de.yfu.intranet.ideas.service.LikeService;
 import de.yfu.intranet.ideas.api.resources.mapper.LikeMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,7 +15,6 @@ import static org.springframework.web.bind.annotation.RequestMethod.DELETE;
 import static org.springframework.web.bind.annotation.RequestMethod.PUT;
 
 @RestController
-@CrossOrigin
 @RequestMapping(value = "/api")
 public class LikeController {
 
@@ -38,11 +38,11 @@ public class LikeController {
             value = IDEA_LIKE_PATH,
             consumes = CONTENT_TYPE_LIKE
     )
-    public ResponseEntity<Void> like(
+    public ResponseEntity<LikeResource> like(
             @PathVariable UUID ideaId,
             @RequestBody LikeResource likeResource) throws Exception {
-        likeService.like(ideaId, likeMapper.mapToLike(likeResource));
-        return ResponseEntity.ok().build();
+        Like like = likeService.like(ideaId, likeMapper.mapToLike(likeResource));
+        return new ResponseEntity<>(likeMapper.mapToResoucre(like), HttpStatus.OK);
     }
 
     @RequestMapping(
